@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Albums</title>
+<meta name="claude:search" content="Tienda de música sencilla en español. Muestra una lista de canciones con precio: las gratuitas se pueden descargar y las demás se agregan a un carrito para comprar. Diseño oscuro con acento azul, similar a una tienda de música digital simple.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#ffffff;--text:#1b1f2a;--muted:#667085;--accent:#2f5bea;--line:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f29;--text:#eef0f6;--muted:#9aa3b5;--accent:#6f8dff;--line:#2b3040}}
+:root[data-theme="dark"]{--bg:#12141b;--card:#1c1f29;--text:#eef0f6;--muted:#9aa3b5;--accent:#6f8dff;--line:#2b3040}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+header{padding:28px 20px 8px;max-width:760px;margin:auto}
+h1{margin:0;font-size:1.8rem}
+header p{margin:4px 0 0;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:16px 20px 40px;display:grid;gap:20px}
+@media(min-width:760px){main{grid-template-columns:1fr 260px;align-items:start}}
+.song{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.song .info{flex:1;min-width:0}
+.song b{display:block}
+.song small{color:var(--muted)}
+.price{font-weight:600;min-width:56px;text-align:right}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 12px;background:var(--accent);color:#fff}
+button.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+aside h2{margin:0 0 8px;font-size:1.1rem}
+.item{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.item button{padding:0 8px;background:none;color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:12px 0}
+aside button.pay{width:100%}
+#msg{margin-top:10px;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+    <center><h1>Albumnes </h1> 
+  <h1>Escoge tu canción </h1>
+  <center> <img src="images.jpg" width="350px" height="240px"></center>
+  <p>Obtenlos en formato Dolby Atmos.</p> <p> Proximamente mas canciones..</p> <a href="Album-bad.html">Album un verano Sin ti</a> 
+  </center>
+  
+</header>
+<main>
+  <section id="lista" aria-label="Canciones"></section>
+  <aside>
+    <h2>Tu carrito</h2>
+    <div id="carrito"><p style="color:var(--muted)">Aún no agregaste canciones.</p></div>
+    <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+    <button class="pay" id="pagar">Comprar</button>
+    <div id="msg" role="status"></div>
+  </aside>
+</main>
+<script>
+var canciones = [
+  {id:1, titulo:"Amanecer", artista:"Luna Verde", precio:0},
+  {id:2, titulo:"Ritmo de Ciudad", artista:"Los Faroles", precio:1.29},
+  {id:3, titulo:"Mar Abierto", artista:"Sol y Sal", precio:0.99},
+  {id:4, titulo:"Noche en Calma", artista:"Luna Verde", precio:0},
+  {id:5, titulo:"Bailemos", artista:"Los Faroles", precio:1.49}
+];
+var carrito = [];
+var lista = document.getElementById("lista");
+var cont = document.getElementById("carrito");
+var msg = document.getElementById("msg");
+
+function dinero(n){ return "$" + n.toFixed(2); }
+
+function pintarLista(){
+  lista.innerHTML = "";
+  canciones.forEach(function(c){
+    var div = document.createElement("div");
+    div.className = "song";
+    var gratis = c.precio === 0;
+    div.innerHTML = '<div class="info"><b></b><small></small></div><div class="price">' +
+      (gratis ? "Gratis" : dinero(c.precio)) + '</div>';
+    div.querySelector("b").textContent = c.titulo;
+    div.querySelector("small").textContent = c.artista;
+    var btn = document.createElement("button");
+    if (gratis) {
+      btn.textContent = "Descargar";
+      btn.className = "sec";
+      btn.onclick = function(){ descargar(c); };
+    } else {
+      btn.textContent = "Agregar";
+      btn.onclick = function(){ agregar(c); };
+    }
+    div.appendChild(btn);
+    lista.appendChild(div);
+  });
+}
+
+function descargar(c){
+  // Cuando tengas el archivo real, usa: <a href="musica/cancion.mp3" download>
+  msg.textContent = "Descarga iniciada: " + c.titulo;
+}
+
+function agregar(c){
+  if (carrito.some(function(x){ return x.id === c.id; })) {
+    msg.textContent = c.titulo + " ya está en el carrito.";
+    return;
+  }
+  carrito.push(c);
+  msg.textContent = "";
+  pintarCarrito();
+}
+
+function quitar(id){
+  carrito = carrito.filter(function(x){ return x.id !== id; });
+  pintarCarrito();
+}
+
+function pintarCarrito(){
+  cont.innerHTML = "";
+  if (carrito.length === 0) {
+    cont.innerHTML = '<p style="color:var(--muted)">Aún no agregaste canciones.</p>';
+  }
+  var total = 0;
+  carrito.forEach(function(c){
+    total += c.precio;
+    var d = document.createElement("div");
+    d.className = "item";
+    var s = document.createElement("span");
+    s.textContent = c.titulo + " · " + dinero(c.precio);
+    var q = document.createElement("button");
+    q.textContent = "✕";
+    q.setAttribute("aria-label", "Quitar " + c.titulo);
+    q.onclick = function(){ quitar(c.id); };
+    d.appendChild(s);
+    d.appendChild(q);
+    cont.appendChild(d);
+  });
+  document.getElementById("total").textContent = dinero(total);
+}
+
+document.getElementById("pagar").onclick = function(){
+  if (carrito.length === 0) { msg.textContent = "Agrega al menos una canción para comprar."; return; }
+  // Aquí conectarías un servicio de pagos real (PayPal, Stripe, etc.)
+  msg.textContent = "¡Gracias por tu compra! (Demostración: aún no hay pago real.)";
+  carrito = [];
+  pintarCarrito();
+};
+
+pintarLista();
+</script>
+</body>
+</html>

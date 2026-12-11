@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un Verano Sin Ti - Bad Bunny</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #301a1a 0%, #1d1111 45%, #121016 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 40px 60px;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* --- CABECERA --- */
+    .album-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 45px;
+    }
+
+    .portada {
+      width: 240px;
+      height: 240px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+      background-color: #0d0d12;
+    }
+
+    .album-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+      padding-top: 6px;
+    }
+
+    .album-titulo { font-size: 2rem; font-weight: 700; margin-bottom: 4px; }
+    .album-artista { font-size: 1.35rem; font-weight: 400; color: #d8d4de; margin-bottom: 8px; }
+    .album-meta { font-size: 0.85rem; color: #9e97a8; margin-bottom: 24px; }
+    .album-descripcion { font-size: 0.9rem; color: #c2bcc9; line-height: 1.5; max-width: 480px; margin-bottom: 28px; }
+
+    .btn-previsualizar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #ffffff;
+      color: #121016;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-previsualizar:hover {
+      background-color: #e6e4e8;
+      transform: scale(1.03);
+    }
+
+    /* --- LISTA DE CANCIONES --- */
+    .tracklist {
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .track-row:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Estilo cuando la canción está sonando */
+    .track-row.activa {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .track-row.activa .track-title,
+    .track-row.activa .track-num {
+      color: #ff7d66;
+      font-weight: 700;
+    }
+
+    .track-num { width: 35px; font-size: 0.9rem; color: #9e97a8; }
+    .track-details { flex-grow: 1; display: flex; flex-direction: column; gap: 3px; }
+    .track-title { font-size: 0.95rem; font-weight: 500; color: #ffffff; }
+    .track-artist { font-size: 0.85rem; color: #9e97a8; }
+    .track-right { display: flex; align-items: center; gap: 20px; color: #9e97a8; font-size: 0.85rem; }
+
+    /* --- BOTÓN DE DESCARGA --- */
+    .btn-descargar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #9e97a8;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-descargar:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 24px 20px; }
+      .album-header { flex-direction: column; align-items: center; text-align: center; }
+      .album-info { align-items: center; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <header class="album-header">
+      <img src="Verano-sin-ti.jpg" alt="Portada del álbum" class="portada">
+
+      <div class="album-info">
+        <div>
+          <h1 class="album-titulo">Un Verano sin ti</h1>
+          <h2 class="album-artista">Bad Bunny</h2>
+          <p class="album-meta">Latín, Reguetón · 2022</p>
+          <p class="album-descripcion">
+            Combina fiesta veraniega, nostalgia y desamor 
+            con una mezcla de reguetón, cumbia, indie pop, dembow, merengue 
+            y bachata.
+          </p>
+        </div>
+
+       
+      </div>
+    </header>
+
+    <!-- Lista de canciones con rutas de audio y botón de descarga -->
+    <section class="tracklist">
+      <div class="track-row" data-audio="cancion1.mp3" data-inicio="15">
+        <span class="track-num">1</span>
+        <div class="track-details">
+          <span class="track-title">Moscow Mule</span>
+          <span class="track-artist">Bad Bunny</span>
+        </div>
+        <div class="track-right">
+          <span>4:05</span>
+          <a href="cancion1.mp4" download="Moscow Mule - Bad Bunny.mp3" class="btn-descargar">
+            ⬇ Descargar
+          </a>
+        </div>
+      </div>
+
+      <div class="track-row" data-audio="cancion2.mp3" data-inicio="30">
+        <span class="track-num">2</span>
+        <div class="track-details">
+          <span class="track-title">Después de la Playa</span>
+          <span class="track-artist">Bad Bunny</span>
+        </div>
+        <div class="track-right">
+          <span>3:50</span>
+          <a href="cancion2.mp3" download="Despues de la Playa - Bad Bunny.mp3" class="btn-descargar">
+            ⬇ Descargar
+          </a>
+        </div>
+      </div>
+
+      <div class="track-row" data-audio="cancion3.mp3" data-inicio="0">
+        <span class="track-num">3</span>
+        <div class="track-details">
+          <span class="track-title">Me Porto Bonito</span>
+          <span class="track-artist">Bad Bunny, Chencho Corleone</span>
+        </div>
+        <div class="track-right">
+          <span>2:51</span>
+          <a href="cancion3.mp3" download="Me Porto Bonito - Bad Bunny.mp3" class="btn-descargar">
+            ⬇ Descargar
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Reproductor de audio invisible -->
+  <audio id="reproductor"></audio>
+
+  <script>
+    const reproductor = document.getElementById("reproductor");
+    const filas = document.querySelectorAll(".track-row");
+    const btnPrincipal = document.getElementById("btnPrincipal");
+    const botonesDescarga = document.querySelectorAll(".btn-descargar");
+    
+    const DURACION_MUESTRA = 30;
+    let filaActual = null;
+    let modoMuestra = false;
+    let segundoInicio = 0;
+
+    function reproducir(fila, esMuestra) {
+      const rutaAudio = fila.getAttribute("data-audio");
+      const inicioMuestra = parseFloat(fila.getAttribute("data-inicio")) || 0;
+
+      if (filaActual === fila && modoMuestra === esMuestra && !reproductor.paused) {
+        reproductor.pause();
+        fila.classList.remove("activa");
+        btnPrincipal.innerHTML = "<span>▶</span> Previsualizar (30s)";
+        return;
+      }
+
+      filas.forEach(f => f.classList.remove("activa"));
+
+      filaActual = fila;
+      modoMuestra = esMuestra;
+      segundoInicio = esMuestra ? inicioMuestra : 0;
+
+      fila.classList.add("activa");
+      reproductor.src = rutaAudio;
+      reproductor.currentTime = segundoInicio;
+      reproductor.play();
+
+      btnPrincipal.innerHTML = esMuestra 
+        ? "<span>⏸</span> Pausar muestra" 
+        : "<span>⏸</span> Pausar canción";
+    }
+
+    // Clic en la fila -> Reproduce la canción COMPLETA
+    filas.forEach(fila => {
+      fila.addEventListener("click", () => reproducir(fila, false));
+    });
+
+    // Clic en el botón blanco -> Reproduce MUESTRA de 30s
+    btnPrincipal.addEventListener("click", () => {
+      const objetivo = filaActual || filas[0];
+      if (objetivo) reproducir(objetivo, true);
+    });
+
+    // Evitar que el botón "Descargar" dispare la reproducción
+    botonesDescarga.forEach(btn => {
+      btn.addEventListener("click", (e) => e.stopPropagation());
+    });
+
+    // Detener a los 30s solo en modo Previsualizar
+    reproductor.addEventListener("timeupdate", () => {
+      if (modoMuestra && reproductor.currentTime >= segundoInicio + DURACION_MUESTRA) {
+        reproductor.pause();
+        if (filaActual) filaActual.classList.remove("activa");
+        btnPrincipal.innerHTML = "<span>▶</span> Previsualizar (30s)";
+      }
+    });
+
+    // Restaurar botón al terminar la canción completa
+    reproductor.addEventListener("ended", () => {
+      if (filaActual) filaActual.classList.remove("activa");
+      btnPrincipal.innerHTML = "<span>▶</span> Previsualizar (30s)";
+    });
+  </script>
+
+</body>
+</html>
